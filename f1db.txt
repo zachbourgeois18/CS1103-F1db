@@ -1,0 +1,87 @@
+CREATE table Teams (
+  team_id INTEGER PRIMARY KEY,
+  name TEXT,
+  country TEXT,
+  points INTEGER );
+
+CREATE table Drivers (
+  driver_id INTEGER PRIMARY KEY,
+  name TEXT,
+  nationality TEXT,
+  number INTEGER UNIQUE,
+  points INTEGER,
+  team_id INTEGER );
+  
+ 
+INSERT INTO Teams (team_id, name, country, points) VALUES
+(1, 'Ferrari', 'Italy', 0),
+(2, 'McLaren', 'UK', 0), 
+(3, 'Williams', 'UK', 0),
+(4, 'Mercedes', 'Germany', 0),
+(5, 'Red Bull Racing', 'Austria', 0),
+(6, 'Aston Martin', 'UK', 0), 
+(7, 'Alpine', 'France', 0),
+(8, 'Haas', 'USA', 0),
+(9, 'Racing Bulls', 'Italy', 0),
+(10, 'Audi', 'Germany', 0),
+(11, 'Cadillac', 'USA', 0);
+
+INSERT INTO Drivers (driver_id, name, nationality, number, points, team_id) VALUES
+-- Ferrari
+(1, 'Charles Leclerc', 'Monaco', 16, 0, 1),
+(2, 'Lewis Hamilton', 'UK', 44, 0, 1),
+-- McLaren
+(3, 'Lando Norris', 'UK', 1, 0, 2),
+(4, 'Oscar Piastri', 'Australia', 81, 0, 2),
+-- Williams
+(5, 'Alexander Albon', 'Thailand', 23, 0, 3),
+(6, 'Carlos Sainz', 'Spain', 55, 0, 3),
+-- Mercedes
+(7, 'George Russell', 'UK', 63, 0, 4),
+(8, 'Kimi Antonelli', 'Italy', 12, 0, 4),
+-- Red Bull
+(9, 'Max Verstappen', 'Netherlands', 3, 0, 5),
+(10, 'Isack Hadjar', 'France', 6, 0, 5),
+-- Aston Martin
+(11, 'Fernando Alonso', 'Spain', 14, 0, 6),
+(12, 'Lance Stroll', 'Canada', 18, 0, 6),
+-- Alpine
+(13, 'Pierre Gasly', 'France', 10, 0, 7),
+(14, 'Franco Colapinto', 'Argentina', 43, 0, 7),
+-- Haas
+(15, 'Esteban Ocon', 'France', 31, 0, 8),
+(16, 'Oliver Bearman', 'UK', 87, 0, 8),
+-- Racing Bulls
+(17, 'Liam Lawson', 'New Zealand', 30, 0, 9),
+(18, 'Arvid Lindblad', 'UK', 41, 0, 9),
+-- Audi
+(19, 'Nico Hulkenberg', 'Germany', 27, 0, 10),
+(20, 'Gabriel Bortoleto', 'Brazil', 5, 0, 10),
+-- Cadillac
+(21, 'Sergio Perez', 'Mexico', 11, 0, 11),
+(22, 'Valtteri Bottas', 'Finland', 77, 0, 11);
+
+UPDATE Drivers SET points = 51 WHERE name = 'George Russell';
+UPDATE Drivers SET points = 47 WHERE name = 'Kimi Antonelli';
+UPDATE Drivers SET points = 34 WHERE name = 'Charles Leclerc';
+UPDATE Drivers SET points = 33 WHERE name = 'Lewis Hamilton';
+UPDATE Drivers SET points = 17 WHERE name = 'Oliver Bearman';
+UPDATE Drivers SET points = 15 WHERE name = 'Lando Norris';
+UPDATE Drivers SET points = 9 WHERE name = 'Pierre Gasly';
+UPDATE Drivers SET points = 8 WHERE name = 'Max Verstappen';
+UPDATE Drivers SET points = 8 WHERE name = 'Liam Lawson';
+UPDATE Drivers SET points = 4 WHERE name = 'Arvid Lindblad';
+UPDATE Drivers SET points = 4 WHERE name = 'Isack Hadjar';
+UPDATE Drivers SET points = 3 WHERE name = 'Oscar Piastri';
+UPDATE Drivers SET points = 2 WHERE name = 'Carlos Sainz';
+UPDATE Drivers SET points = 2 WHERE name = 'Gabriel Bortoleto';
+UPDATE Drivers SET points = 1 WHERE name = 'Franco Colapinto';
+
+UPDATE Teams SET points = (
+SELECT SUM(points) 
+FROM Drivers 
+WHERE Drivers.team_id = Teams.team_id
+  );
+  
+SELECT * FROM Drivers
+SELECT * FROM Teams ORDER BY points
